@@ -104,7 +104,7 @@ Not a primitive. Do not add a fifth ladder. Compose from glyphs already in `toke
 | `┃` | box-ink `v` | target (100%) |
 | `›` | mark `pointer` | over-target, optional |
 
-Column of `┃` is the target. Fill with `━` up to the value; `─` to the marker; continue past `┃` when over, optionally ending `›`. The golden board does not include this pattern; `hbar` remains the 8-cell `█░` bar.
+Column of `┃` is the target. Fill with `━` up to the value; `─` to the marker; continue past `┃` when over, optionally ending `›`. Filled cells (before and after the marker) must equal `round(pct / 100 * cells_to_marker)` — T6 only sees `█░`, so this family will lint clean while still lying. The golden board does not include this pattern; `hbar` remains the 8-cell `█░` bar.
 
 Lessons from this agent: wrap in a code block for Slack; never `● ○ ▰ ▱` or emoji in bars (double-width on some phone fonts, which breaks the grid); thin bars + a target marker read better than heavy full blocks when the question is "vs target".
 
