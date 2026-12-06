@@ -10,6 +10,7 @@ Konstrukt is MIT-licensed. `data-palette` is accepted and ignored; 1.x palette n
 - [README](https://github.com/the-hooman-loop/konstrukt/blob/main/README.md): Overview, quick start, and what the build produces
 - [AGENTS.md](https://github.com/the-hooman-loop/konstrukt/blob/main/AGENTS.md): Instructions for coding agents working in or with this repo
 - [docs/text.md](https://github.com/the-hooman-loop/konstrukt/blob/main/docs/text.md): Text/ASCII layer spec — 9 primitives, 14 rules, 11 lint checks
+- [skills/text-microcharts/SKILL.md](https://github.com/the-hooman-loop/konstrukt/blob/main/skills/text-microcharts/SKILL.md): Agent skill for character-cell microcharts (chat, CLI, Slack, Telegram)
 - [CONTRIBUTING.md](https://github.com/the-hooman-loop/konstrukt/blob/main/CONTRIBUTING.md): Promotion checklist and version policy
 - [llms-full.txt](https://github.com/the-hooman-loop/konstrukt/blob/main/llms-full.txt): Generated concatenation of the contract docs above
 
@@ -51,6 +52,7 @@ npm run docs        # serve docs/ on http://localhost:4340
 - [src/theme.js](https://github.com/the-hooman-loop/konstrukt/blob/main/src/theme.js): `HLTheme` runtime — sets `data-mode` on `<html>`
 - [src/text/renderer.py](https://github.com/the-hooman-loop/konstrukt/blob/main/src/text/renderer.py): Text-layer reference renderer (9 primitives)
 - [src/text/lint.py](https://github.com/the-hooman-loop/konstrukt/blob/main/src/text/lint.py): Text-layer conformance linter (11 checks)
+- [src/text/cli.py](https://github.com/the-hooman-loop/konstrukt/blob/main/src/text/cli.py): Text-layer CLI — `board`, `lint`, `check`
 - [docs/index.html](https://github.com/the-hooman-loop/konstrukt/blob/main/docs/index.html): Docs site overview
 - [docs/tokens.html](https://github.com/the-hooman-loop/konstrukt/blob/main/docs/tokens.html): Live token explorer
 - [docs/components.html](https://github.com/the-hooman-loop/konstrukt/blob/main/docs/components.html): Component reference

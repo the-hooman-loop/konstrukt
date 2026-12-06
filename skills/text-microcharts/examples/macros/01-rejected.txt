@@ -1,0 +1,7 @@
+FRI DEC 4            today / target
+kcal     ██████████▒  2625 / 2400  109%
+protein  ████████░░   167 / 205    81%
+carbs    ██████████▒  263 / 225   117%
+fat      ██████████▒▒ 107 / 75    143%
+
+█ = 10%   ▒ = over target   ░ = left to go

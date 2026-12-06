@@ -36,6 +36,7 @@ palette, `atelier`, in light and dark.
 | `dist/` | Generated. Never hand-edit. Gitignored. |
 | `docs/` | In-repo static docs (`npm run docs`). Public page: https://thehoomanloop.com/konstrukt/ |
 | `proposals/` | Unstable. No version, no gate, no compatibility promise. |
+| `skills/` | Agent skills. `text-microcharts` is the character-cell chart skill. |
 
 Consumers never read `tokens/` directly. They consume `dist/`.
 
@@ -77,11 +78,14 @@ Use it for chat, CLI, SMS, logs, and other character-cell channels — not for
 pixel UI. Nine primitives (`spark`, `hbar`, `grid`, `range`, `multi`,
 `annotate`, `kv`, `frame`, `ruler`) live in `src/text/renderer.py` and ship as
 `dist/text.py`. Glyph ladders and column budgets are tokens
-(`tokens/text.json`). The spec is [docs/text.md](docs/text.md). Run
-`npm run check:text` after changing any of that.
+(`tokens/text.json`). The spec is [docs/text.md](docs/text.md). The agent skill
+is [skills/text-microcharts/SKILL.md](skills/text-microcharts/SKILL.md). Run
+`python3 src/text/cli.py board|lint|check`, or `npm run check:text` after
+changing any of that.
 
 ## Agent entry points
 
 - [llms.txt](llms.txt) — curated index (the build also copies it into `docs/`)
 - [llms-full.txt](llms-full.txt) — generated full docs
 - [DESIGN.md](DESIGN.md) — the contract
+- [skills/text-microcharts/SKILL.md](skills/text-microcharts/SKILL.md) — text-layer skill for any agent

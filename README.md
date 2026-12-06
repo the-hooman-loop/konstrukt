@@ -106,8 +106,22 @@ a chart lies about a number.
 The text layer is part of the versioned contract. Glyph ladders, column budgets
 and reserved marks live in [`tokens/text.json`](tokens/text.json). `npm run build`
 emits `dist/text.json` and a self-contained `dist/text.py` for vendoring. Read
-the spec: [`docs/text.md`](docs/text.md). Run the renderer:
-`python3 dist/text.py`.
+the spec: [`docs/text.md`](docs/text.md). Agents rendering charts in chat, CLI,
+Slack, or Telegram should follow
+[`skills/text-microcharts/SKILL.md`](skills/text-microcharts/SKILL.md). Run the
+CLI: `python3 src/text/cli.py board` (review board),
+`python3 src/text/cli.py lint --file chart.txt` (or stdin),
+`python3 src/text/cli.py check`. After build, `python3 dist/text.py` is the
+vendored board renderer.
+
+In practice, a food-tracking agent (Macros) posts these in Grok Bot / Slack.
+Full-block bars fused into a slab. Thin bars with a `┃` target marker read.
+Before/after and the 7-day spark layout live in
+[`skills/text-microcharts/SKILL.md`](skills/text-microcharts/SKILL.md#in-practice-macros).
+
+<img src="skills/text-microcharts/examples/macros/01-rejected.png" width="390" alt="Rejected Macros scorecard: full-block bars fused into a slab">
+
+<img src="skills/text-microcharts/examples/macros/03-recommended.png" width="390" alt="Recommended Macros reply: thin bars with a target marker">
 
 <img src="assets/readme/text-layer.png" width="900" alt="Konstrukt text layer one-pager">
 
@@ -151,7 +165,9 @@ example data; the phones are mockups, not device captures.
 - Deploying the docs: [`scripts/README-deploy.md`](scripts/README-deploy.md).
 - Agent entry points: [`llms.txt`](llms.txt) (curated index),
   [`llms-full.txt`](llms-full.txt) (generated full docs),
-  [`AGENTS.md`](AGENTS.md) (working in this repo). The live public docs page is
+  [`AGENTS.md`](AGENTS.md) (working in this repo),
+  [`skills/text-microcharts/SKILL.md`](skills/text-microcharts/SKILL.md)
+  (character-cell charts). The live public docs page is
   [thehoomanloop.com/konstrukt](https://thehoomanloop.com/konstrukt/).
 
 ## Editing tokens
