@@ -69,29 +69,39 @@ print(pill("watch"))
 
 Wrap the printed block in ` ``` ` before sending it to chat. For SMS, logs, or a broken font, pass `enc="ascii"` to every primitive.
 
-## In practice: Macros
+## In practice
 
-Chat replies from Luis Cielak's food-tracking agent (Grok Bot app / Slack). Always wrap the chart in a fenced code block so Slack keeps a monospace grid.
+Charts in the channel they ship in, not as isolated cards. Source text lives next to the mockups (`examples/tokenomics.txt`, `examples/macros/*.txt`). Always wrap a chart in a fenced code block so the channel keeps a monospace grid.
 
-**Must not.** Full-block `█▒░` scorecards. Adjacent blocks fuse into a slab (R12); Luis found them hard to read.
+### Slack (budget 44)
 
-![Rejected Macros scorecard using fused full-block bars](examples/macros/01-rejected.png)
+Proportional message font — without a ` ``` ` fence the grid collapses. Dark theme, bot name + AGENT badge, then the chart in a code block.
 
-Full-block bars at 10% per cell, with `▒` for over-target. Readable in a spec, not in a phone chat.
+**Tokenomics — weekly (real StraatBot / Hermes report).** Header with `[WATCH]` pill, 30-day tok/day spark + peak caret, KPI rows, tokens-by-week on one scale, SURFACE / MODEL / PROFILE hbars. Totals transcribed from the live Monday cron post; the spark and week mini-bars are reconstructed so the primitives can draw them.
 
-**Liked.** Terse header, aligned value + delta, a 7-day spark per row, one takeaway. Real numbers.
+![Slack mockup: StraatBot Tokenomics weekly report in a code block](examples/surfaces/slack-tokenomics.png)
 
-![Liked Macros day total with per-row sparklines](examples/macros/02-liked.png)
+The original post, for comparison (live bot avatar; the mockup above is generic):
+
+<img src="examples/surfaces/tokenomics-original.png" width="360" alt="Original StraatBot Slack post of the Tokenomics weekly micro-chart">
+
+**Macros spark digest, and the rejected full-block version.** One spark per metric fits the chat budget. Full-block `█▒░` scorecards fuse into a slab (R12) — that is a don't.
+
+![Slack mockup: Macros don't (fused full-block bars) then a spark digest](examples/surfaces/slack-macros.png)
 
 Each spark is self-scaled, so a peak on protein is not the same magnitude as a peak on kcal. A shared scale (`▄` = on target) would make the rows comparable.
 
-**Recommended.** Thin bar with a `┃` target marker. Dinner line is sample data; today totals are real.
+### Telegram (budget 34)
 
-![Recommended Macros thin bars with a target marker](examples/macros/03-recommended.png)
+Phone column. This is how Luis talks to agents on the go. Thin bar + `┃` target marker; dinner line is sample data, today totals are real. The 40-col chat version (`examples/macros/03-recommended.txt`) does not fit this budget — lint at 34 and truncate.
 
-**7-day trend.** Same thin-bar pattern, one metric. Sample data.
+![Telegram mockup: Macros meal log with thin bars in a phone bubble](examples/surfaces/telegram-macros.png)
 
-![Seven-day protein trend with target marker](examples/macros/04-seven-day.png)
+### Terminal (budget 78)
+
+`$ python3 src/text/cli.py board --encoding unicode` — the review board in a window with a prompt. Use it to see every primitive. Do not paste the board as a user-facing chart.
+
+![Terminal mockup: Konstrukt text CLI demo board](examples/surfaces/terminal-board.png)
 
 ### Pattern: thin bar + target marker
 

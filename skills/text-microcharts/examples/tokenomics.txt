@@ -1,0 +1,33 @@
+TOKENOMICS                     [WATCH] 11-29
+────────────────────────────────────────────
+  11-01 → 11-30  30 days
+  tok/day ▁▁▂▃▄▅▆▇▇█▆▃▃▂▃▃▂▂▂▃▃▂▁▃  1.8M/d
+                   ▲
+                   peak 11-12 4.2M
+
+  30d  54.3M tok  $16.11 booked  821 sess
+  7d   11.2M tok  $3.19  +17% vs prior
+  yday  1.6M tok  $0.47  20 sess
+
+  tokens by week · one scale
+  10-26  ▁▁▁▁▁▁▁  1.0M
+  11-02  ▄▅▅▆▅▄▄  13.0M
+  11-09  ▅▆▇█▇▅▄  16.9M
+  11-16  ▄▅▄▄▄▄▃  10.4M
+  11-23  ▄▄▄▅▄▃▃  10.2M
+  11-30  ▆▁▁▁▁▁▁  2.7M
+
+  SURFACE
+  slack                  █████░░░  33.1M
+  cron                   ███░░░░░  19.5M
+  oneshot                ░░░░░░░░   578K
+  MODEL
+  v4-flash               ████████  53.9M
+  abliterated-model-1a   ░░░░░░░░   194K
+  opus-5-5               ░░░░░░░░   164K
+  PROFILE
+  straatbot              ██████░░  39.1M
+  loopbot                █░░░░░░░   9.1M
+  sonebot                █░░░░░░░   4.3M
+
+  ! Hermes under-reports Claude spend...

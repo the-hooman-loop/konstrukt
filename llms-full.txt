@@ -374,14 +374,28 @@ CLI: `python3 src/text/cli.py board` (review board),
 `python3 src/text/cli.py check`. After build, `python3 dist/text.py` is the
 vendored board renderer.
 
-In practice, a food-tracking agent (Macros) posts these in Grok Bot / Slack.
-Full-block bars fused into a slab. Thin bars with a `┃` target marker read.
-Before/after and the 7-day spark layout live in
-[`skills/text-microcharts/SKILL.md`](skills/text-microcharts/SKILL.md#in-practice-macros).
+In practice the charts sit in the channel, inside a monospace block. One
+example per surface; the skill has the rest.
 
-<img src="skills/text-microcharts/examples/macros/01-rejected.png" width="390" alt="Rejected Macros scorecard: full-block bars fused into a slab">
+**Slack (budget 44).** Needs a fenced code block — the message font is
+proportional. Flagship: a real StraatBot weekly Tokenomics report
+(`[WATCH]` pill, 30-day spark, peak caret, SURFACE / MODEL / PROFILE hbars).
 
-<img src="skills/text-microcharts/examples/macros/03-recommended.png" width="390" alt="Recommended Macros reply: thin bars with a target marker">
+<img src="skills/text-microcharts/examples/surfaces/slack-tokenomics.png" width="480" alt="Slack mockup: StraatBot Tokenomics weekly report in a code block">
+
+**Telegram (budget 34).** Phone column. Thin bar + `┃` target marker is how
+the Macros meal log reads on the go.
+
+<img src="skills/text-microcharts/examples/surfaces/telegram-macros.png" width="280" alt="Telegram mockup: Macros meal log with thin bars in a phone bubble">
+
+**Terminal (budget 78).** `$ python3 src/text/cli.py board --encoding unicode`
+— the review board, not a user-facing chart.
+
+<img src="skills/text-microcharts/examples/surfaces/terminal-board.png" width="520" alt="Terminal mockup: Konstrukt text CLI demo board">
+
+Macros don't (fused full-block bars) vs spark digest, and the original
+Tokenomics Slack screenshot, are in
+[`skills/text-microcharts/SKILL.md`](skills/text-microcharts/SKILL.md#in-practice).
 
 <img src="assets/readme/text-layer.png" width="900" alt="Konstrukt text layer one-pager">
 
