@@ -15,7 +15,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE.parent
-ROOT = HERE.parents[3]
+
+
+def _repo_root() -> Path:
+    for path in [HERE, *HERE.parents]:
+        if (path / "src" / "text" / "renderer.py").is_file():
+            return path
+    raise FileNotFoundError("could not find konstrukt src/text/renderer.py")
+
+
+ROOT = _repo_root()
 SCALE = 2
 
 FONT_MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf"
