@@ -31,23 +31,35 @@ CHAT = 44
 PHONE = 34
 
 
-# Unique peak 3.6M on 03-12 (index 11 of Mar 1–30). Sample series.
-TOK_DAY = [
-    0.8, 0.9, 1.0, 1.1, 1.3, 1.6, 1.9, 2.2, 2.6, 2.9, 3.2, 3.6,
-    2.8, 2.4, 1.7, 1.4, 1.2, 1.5, 1.6, 1.4, 1.3, 1.1, 1.0, 1.2,
-    1.3, 1.5, 1.3, 1.1, 1.0, 1.2,
+# Mar 1–30 sample, Sunday weeks. Unique peak 3.6M on 03-12 (index 11).
+# Tenths of a million so 30d / 7d / yday / week totals are the series, not
+# a second set of numbers.
+_TOK_TENTHS = [
+    7, 8, 8, 9, 10, 11, 12,          # 03-01
+    14, 17, 22, 28, 36, 24, 16,      # 03-08, peak Thu 03-12
+    15, 14, 13, 14, 12, 11, 10,      # 03-15
+    12, 13, 12, 14, 11, 10, 9,       # 03-22
+    11, 12,                          # 03-29 (Mar 29–30)
 ]
+TOK_DAY = [n / 10 for n in _TOK_TENTHS]
 
-# Sunday week-starts. Daily splits feed `spark` on one shared scale;
-# the numbers on the right are the week totals.
-WEEKS = [
-    ("02-22", [0.10, 0.11, 0.12, 0.12, 0.12, 0.11, 0.12], "0.8M"),
-    ("03-01", [1.1, 1.3, 1.5, 1.6, 1.4, 1.3, 1.2], "9.4M"),
-    ("03-08", [1.5, 1.9, 2.3, 3.6, 2.1, 1.3, 1.1], "13.8M"),
-    ("03-15", [1.3, 1.4, 1.2, 1.3, 1.1, 1.0, 0.8], "8.1M"),
-    ("03-22", [1.2, 1.3, 1.2, 1.4, 1.1, 0.9, 0.7], "7.8M"),
-    ("03-29", [1.2, 0.9, 0.0, 0.0, 0.0, 0.0, 0.0], "2.1M"),
-]
+
+def _fmt_tok(x: float) -> str:
+    if x >= 1:
+        return f"{x:.1f}M"
+    return f"{int(round(x * 1000))}K"
+
+
+def _weeks_from_days(days: list[float]) -> list[tuple[str, list[float], str]]:
+    labels = ["03-01", "03-08", "03-15", "03-22", "03-29"]
+    out = []
+    for i, lab in enumerate(labels):
+        chunk = list(days[i * 7:(i + 1) * 7])
+        total = sum(chunk)
+        while len(chunk) < 7:
+            chunk.append(0.0)
+        out.append((lab, chunk, _fmt_tok(total)))
+    return out
 
 
 def _head(left: str, right: str, cols: int) -> str:
@@ -58,57 +70,71 @@ def _head(left: str, right: str, cols: int) -> str:
 
 
 def tokenomics(cols: int = CHAT) -> str:
-    assert TOK_DAY.index(max(TOK_DAY)) == 11
-    watch = f"{pill('watch')} 03-28"
+    days = TOK_DAY
+    assert len(days) == 30
+    assert days.index(max(days)) == 11
+    assert days.count(max(days)) == 1
+    sum30 = sum(days)
+    sum7 = sum(days[-7:])
+    prior7 = sum(days[-14:-7])
+    yday = days[-1]
+    delta = round((sum7 - prior7) / prior7 * 100)
+    vs = f"+{delta}%" if delta >= 0 else f"−{abs(delta)}%"
+    weeks = _weeks_from_days(days)
+    watch = f"{pill('watch')} 03-30"
     lines = [
         _head("TOKENOMICS", watch, cols),
         "─" * cols,
         "  03-01 → 03-30  30 days",
     ]
-    sp = spark(TOK_DAY, n=24)
+    sp = spark(days, n=24)
     prefix = "  tok/day "
-    spark_line = f"{prefix}{sp}  1.2M/d"
+    spark_line = f"{prefix}{sp}  {_fmt_tok(yday)}/d"
     lines.append(
-        annotate(spark_line, width(prefix) + peak_col(sp), "peak 03-12 3.6M", width=cols)
+        annotate(
+            spark_line,
+            width(prefix) + peak_col(sp),
+            f"peak 03-12 {_fmt_tok(max(days))}",
+            width=cols,
+        )
     )
     lines.extend(
         [
             "",
-            "  30d  41.8M tok  $12.40 booked  640 sess",
-            "  7d    8.6M tok  $2.55  +12% vs prior",
-            "  yday  1.2M tok  $0.36  16 sess",
+            f"  30d  {_fmt_tok(sum30)} tok  $12.45 booked  640 sess",
+            f"  7d    {_fmt_tok(sum7)} tok  $2.37  {vs} vs prior",
+            f"  yday  {_fmt_tok(yday)} tok  $0.36  18 sess",
             "",
             "  tokens by week · one scale",
         ]
     )
-    hi = max(v for _, vals, _ in WEEKS for v in vals)
-    for name, vals, total in WEEKS:
+    hi = max(v for _, vals, _ in weeks for v in vals)
+    for name, vals, total in weeks:
         bar = spark(vals, n=7, low=0, high=hi)
         lines.append(f"  {name}  {bar}  {total}")
     lines.append("")
 
+    surfaces = [("chat", 26.1, "26.1M"), ("cron", 14.9, "14.9M"), ("oneshot", 0.500, "500K")]
+    models = [
+        ("flash-lite", 40.6, "40.6M"),
+        ("ridge-2", 0.520, "520K"),
+        ("copper-1", 0.380, "380K"),
+    ]
+    profiles = [("atlas", 28.5, "28.5M"), ("hopper", 8.6, "8.6M"), ("willow", 4.4, "4.4M")]
+    for group in (surfaces, models, profiles):
+        got = round(sum(mag for _, mag, _ in group), 1)
+        if got != round(sum30, 1):
+            raise SystemExit(f"breakdown {got} != 30d {round(sum30, 1)}")
+    top = max(mag for group in (surfaces, models, profiles) for _, mag, _ in group)
+
     def section(title: str, items: list[tuple[str, float, str]]) -> None:
         lines.append(f"  {title}")
-        top = 40.9
         for label, mag, txt in items:
             lines.append(row(label, txt, hbar(mag, top), label_w=22))
 
-    section(
-        "SURFACE",
-        [("chat", 26.4, "26.4M"), ("cron", 14.9, "14.9M"), ("oneshot", 0.500, "500K")],
-    )
-    section(
-        "MODEL",
-        [
-            ("flash-lite", 40.9, "40.9M"),
-            ("ridge-2", 0.520, "520K"),
-            ("copper-1", 0.380, "380K"),
-        ],
-    )
-    section(
-        "PROFILE",
-        [("atlas", 28.6, "28.6M"), ("hopper", 8.8, "8.8M"), ("willow", 4.4, "4.4M")],
-    )
+    section("SURFACE", surfaces)
+    section("MODEL", models)
+    section("PROFILE", profiles)
     lines.extend(["", "  ! sample board — cached tokens omitted"])
     return "\n".join(lines)
 
