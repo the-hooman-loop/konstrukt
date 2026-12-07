@@ -38,15 +38,15 @@ TOK_DAY = [
     1.3, 1.5, 1.3, 1.1, 1.0, 1.2,
 ]
 
-# Sunday week-starts. Daily splits feed `spark` on one shared scale;
-# the numbers on the right are the week totals.
+# Sunday week-starts (Mar 1 2026 is Sunday). Mar weeks slice TOK_DAY;
+# 02-22 is the quiet week before the window. Totals are sum(daily).
 WEEKS = [
-    ("02-22", [0.10, 0.11, 0.12, 0.12, 0.12, 0.11, 0.12], "0.8M"),
-    ("03-01", [1.1, 1.3, 1.5, 1.6, 1.4, 1.3, 1.2], "9.4M"),
-    ("03-08", [1.5, 1.9, 2.3, 3.6, 2.1, 1.3, 1.1], "13.8M"),
-    ("03-15", [1.3, 1.4, 1.2, 1.3, 1.1, 1.0, 0.8], "8.1M"),
-    ("03-22", [1.2, 1.3, 1.2, 1.4, 1.1, 0.9, 0.7], "7.8M"),
-    ("03-29", [1.2, 0.9, 0.0, 0.0, 0.0, 0.0, 0.0], "2.1M"),
+    ("02-22", [0.10, 0.11, 0.12, 0.12, 0.12, 0.11, 0.12]),
+    ("03-01", TOK_DAY[0:7]),
+    ("03-08", TOK_DAY[7:14]),
+    ("03-15", TOK_DAY[14:21]),
+    ("03-22", TOK_DAY[21:28]),
+    ("03-29", TOK_DAY[28:] + [0.0] * 5),
 ]
 
 
@@ -59,7 +59,10 @@ def _head(left: str, right: str, cols: int) -> str:
 
 def tokenomics(cols: int = CHAT) -> str:
     assert TOK_DAY.index(max(TOK_DAY)) == 11
-    watch = f"{pill('watch')} 03-28"
+    tok_30 = sum(TOK_DAY)
+    tok_7 = sum(TOK_DAY[-7:])
+    tok_1 = TOK_DAY[-1]
+    watch = f"{pill('watch')} 03-31"
     lines = [
         _head("TOKENOMICS", watch, cols),
         "─" * cols,
@@ -67,24 +70,24 @@ def tokenomics(cols: int = CHAT) -> str:
     ]
     sp = spark(TOK_DAY, n=24)
     prefix = "  tok/day "
-    spark_line = f"{prefix}{sp}  1.2M/d"
+    spark_line = f"{prefix}{sp}  {tok_1:.1f}M/d"
     lines.append(
         annotate(spark_line, width(prefix) + peak_col(sp), "peak 03-12 3.6M", width=cols)
     )
     lines.extend(
         [
             "",
-            "  30d  41.8M tok  $12.40 booked  640 sess",
-            "  7d    8.6M tok  $2.55  +12% vs prior",
-            "  yday  1.2M tok  $0.36  16 sess",
+            f"  30d  {tok_30:.1f}M tok  $12.40 booked  640 sess",
+            f"  7d    {tok_7:.1f}M tok  $2.55  +12% vs prior",
+            f"  yday  {tok_1:.1f}M tok  $0.36  16 sess",
             "",
             "  tokens by week · one scale",
         ]
     )
-    hi = max(v for _, vals, _ in WEEKS for v in vals)
-    for name, vals, total in WEEKS:
+    hi = max(v for _, vals in WEEKS for v in vals)
+    for name, vals in WEEKS:
         bar = spark(vals, n=7, low=0, high=hi)
-        lines.append(f"  {name}  {bar}  {total}")
+        lines.append(f"  {name}  {bar}  {sum(vals):.1f}M")
     lines.append("")
 
     def section(title: str, items: list[tuple[str, float, str]]) -> None:
