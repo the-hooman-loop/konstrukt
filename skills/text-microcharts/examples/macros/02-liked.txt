@@ -1,7 +1,7 @@
-MACROS [FRI 12-04]
+PLATE [FRI 03-14]
 day total · vs target
-kcal  2625  +225  ▃▄█▄▆▁▅
-pro    167   −38  ▁▂▂▆█▃▁
-carb   263   +38  ▂▄█▁▄▄▇
-fat    107   +32  ▆▅█▆▆▁▆
+kcal  2310  +210  ▃▄█▄▆▁▅
+pro     96   −44  ▁▂▂▆█▃▁
+carb   275   +25  ▂▄█▁▄▄▇
+fat     81   +26  ▆▅█▆▆▁▆
 → protein short, fat over

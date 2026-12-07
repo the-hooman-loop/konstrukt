@@ -77,25 +77,21 @@ Charts in the channel they ship in, not as isolated cards. Source text lives nex
 
 Proportional message font — without a ` ``` ` fence the grid collapses. Dark theme, bot name + AGENT badge, then the chart in a code block.
 
-**Tokenomics — weekly (real StraatBot / Hermes report).** Header with `[WATCH]` pill, 30-day tok/day spark + peak caret, KPI rows, tokens-by-week on one scale, SURFACE / MODEL / PROFILE hbars. Totals transcribed from the live Monday cron post; the spark and week mini-bars are reconstructed so the primitives can draw them.
+**Tokenomics — weekly (sample).** Header with `[WATCH]` pill, 30-day tok/day spark + peak caret, KPI rows, tokens-by-week on one scale, SURFACE / MODEL / PROFILE hbars. Figures are sample data.
 
-![Slack mockup: StraatBot Tokenomics weekly report in a code block](examples/surfaces/slack-tokenomics.png)
+![Slack mockup: UsageBot Tokenomics weekly report in a code block](examples/surfaces/slack-tokenomics.png)
 
-The original post, for comparison (live bot avatar; the mockup above is generic):
+**Meal-log spark digest, and the rejected full-block version.** One spark per metric fits the chat budget. Full-block `█▒░` scorecards fuse into a slab (R12) — that is a don't.
 
-<img src="examples/surfaces/tokenomics-original.png" width="360" alt="Original StraatBot Slack post of the Tokenomics weekly micro-chart">
-
-**Macros spark digest, and the rejected full-block version.** One spark per metric fits the chat budget. Full-block `█▒░` scorecards fuse into a slab (R12) — that is a don't.
-
-![Slack mockup: Macros don't (fused full-block bars) then a spark digest](examples/surfaces/slack-macros.png)
+![Slack mockup: Plate don't (fused full-block bars) then a spark digest](examples/surfaces/slack-macros.png)
 
 Each spark is self-scaled, so a peak on protein is not the same magnitude as a peak on kcal. A shared scale (`▄` = on target) would make the rows comparable.
 
 ### Telegram (budget 34)
 
-Phone column. This is how Luis talks to agents on the go. Thin bar + `┃` target marker; dinner line is sample data, today totals are real. The 40-col chat version (`examples/macros/03-recommended.txt`) does not fit this budget — lint at 34 and truncate.
+Phone column. Thin bar + `┃` target marker for a vs-target meal log. The 40-col chat version (`examples/macros/03-recommended.txt`) does not fit this budget — lint at 34 and truncate. All figures are sample data.
 
-![Telegram mockup: Macros meal log with thin bars in a phone bubble](examples/surfaces/telegram-macros.png)
+![Telegram mockup: Plate meal log with thin bars in a phone bubble](examples/surfaces/telegram-macros.png)
 
 ### Terminal (budget 78)
 

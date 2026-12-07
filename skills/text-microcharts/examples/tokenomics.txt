@@ -1,33 +1,33 @@
-TOKENOMICS                     [WATCH] 11-29
+TOKENOMICS                     [WATCH] 03-28
 ────────────────────────────────────────────
-  11-01 → 11-30  30 days
-  tok/day ▁▁▂▃▄▅▆▇▇█▆▃▃▂▃▃▂▂▂▃▃▂▁▃  1.8M/d
+  03-01 → 03-30  30 days
+  tok/day ▁▁▂▂▃▄▅▆▇█▅▃▂▂▃▂▂▂▂▂▃▂▁▂  1.2M/d
                    ▲
-                   peak 11-12 4.2M
+                   peak 03-12 3.6M
 
-  30d  54.3M tok  $16.11 booked  821 sess
-  7d   11.2M tok  $3.19  +17% vs prior
-  yday  1.6M tok  $0.47  20 sess
+  30d  41.8M tok  $12.40 booked  640 sess
+  7d    8.6M tok  $2.55  +12% vs prior
+  yday  1.2M tok  $0.36  16 sess
 
   tokens by week · one scale
-  10-26  ▁▁▁▁▁▁▁  1.0M
-  11-02  ▄▅▅▆▅▄▄  13.0M
-  11-09  ▅▆▇█▇▅▄  16.9M
-  11-16  ▄▅▄▄▄▄▃  10.4M
-  11-23  ▄▄▄▅▄▃▃  10.2M
-  11-30  ▆▁▁▁▁▁▁  2.7M
+  02-22  ▁▁▁▁▁▁▁  0.8M
+  03-01  ▃▄▄▄▄▄▃  9.4M
+  03-08  ▄▅▅█▅▄▃  13.8M
+  03-15  ▄▄▃▄▃▃▃  8.1M
+  03-22  ▃▄▃▄▃▃▂  7.8M
+  03-29  ▃▃▁▁▁▁▁  2.1M
 
   SURFACE
-  slack                  █████░░░  33.1M
-  cron                   ███░░░░░  19.5M
-  oneshot                ░░░░░░░░   578K
+  chat                   █████░░░  26.4M
+  cron                   ███░░░░░  14.9M
+  oneshot                ░░░░░░░░   500K
   MODEL
-  v4-flash               ████████  53.9M
-  abliterated-model-1a   ░░░░░░░░   194K
-  opus-5-5               ░░░░░░░░   164K
+  flash-lite             ████████  40.9M
+  ridge-2                ░░░░░░░░   520K
+  copper-1               ░░░░░░░░   380K
   PROFILE
-  straatbot              ██████░░  39.1M
-  loopbot                █░░░░░░░   9.1M
-  sonebot                █░░░░░░░   4.3M
+  atlas                  ██████░░  28.6M
+  hopper                 ██░░░░░░   8.8M
+  willow                 █░░░░░░░   4.4M
 
-  ! Hermes under-reports Claude spend...
+  ! sample board — cached tokens omitted

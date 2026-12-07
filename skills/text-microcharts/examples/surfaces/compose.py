@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """Compose in-practice chart text from Konstrukt · Text primitives.
 
-Tokenomics values are transcribed from a real StraatBot weekly Slack post
-(Hermes agent, week ending 11-29). Daily series under the 30-day spark and
-the per-week mini-bars are reconstructed so the primitives can draw them;
-KPI totals, peak label, and SURFACE / MODEL / PROFILE magnitudes match the
-post. The 30-day spark samples to 24 cells; the peak caret is derived with
-`peak_col`, not hand-counted.
+All figures are sample data for the skill screenshots — not a live report.
+The 30-day spark samples to 24 cells; the peak caret is derived with
+`peak_col`, not hand-counted. Week mini-bars share one scale.
 """
 
 from __future__ import annotations
@@ -34,23 +31,22 @@ CHAT = 44
 PHONE = 34
 
 
-# Unique peak 4.2M on 11-12 (index 11 of Nov 1–30).
+# Unique peak 3.6M on 03-12 (index 11 of Mar 1–30). Sample series.
 TOK_DAY = [
-    1.1, 1.3, 1.5, 1.6, 1.9, 2.3, 2.7, 3.0, 3.4, 3.7, 3.9, 4.2,
-    3.5, 3.1, 2.2, 1.8, 1.6, 1.9, 2.1, 1.9, 1.7, 1.5, 1.4, 1.6,
-    1.8, 2.0, 1.7, 1.4, 1.3, 1.8,
+    0.8, 0.9, 1.0, 1.1, 1.3, 1.6, 1.9, 2.2, 2.6, 2.9, 3.2, 3.6,
+    2.8, 2.4, 1.7, 1.4, 1.2, 1.5, 1.6, 1.4, 1.3, 1.1, 1.0, 1.2,
+    1.3, 1.5, 1.3, 1.1, 1.0, 1.2,
 ]
 
-# Week-start labels and totals as posted. Daily splits are reconstructed so
-# `spark` can draw a 7-cell week on one shared scale (peak day ~3.5M in
-# week 11-09); the numbers on the right are the posted week totals.
+# Sunday week-starts. Daily splits feed `spark` on one shared scale;
+# the numbers on the right are the week totals.
 WEEKS = [
-    ("10-26", [0.12, 0.14, 0.16, 0.15, 0.15, 0.14, 0.14], "1.0M"),
-    ("11-02", [1.4, 1.8, 2.1, 2.4, 2.2, 1.7, 1.4], "13.0M"),
-    ("11-09", [1.8, 2.4, 2.8, 3.5, 2.9, 2.0, 1.5], "16.9M"),
-    ("11-16", [1.6, 1.8, 1.5, 1.7, 1.4, 1.3, 1.1], "10.4M"),
-    ("11-23", [1.5, 1.7, 1.6, 1.8, 1.4, 1.2, 1.0], "10.2M"),
-    ("11-30", [2.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2.7M"),
+    ("02-22", [0.10, 0.11, 0.12, 0.12, 0.12, 0.11, 0.12], "0.8M"),
+    ("03-01", [1.1, 1.3, 1.5, 1.6, 1.4, 1.3, 1.2], "9.4M"),
+    ("03-08", [1.5, 1.9, 2.3, 3.6, 2.1, 1.3, 1.1], "13.8M"),
+    ("03-15", [1.3, 1.4, 1.2, 1.3, 1.1, 1.0, 0.8], "8.1M"),
+    ("03-22", [1.2, 1.3, 1.2, 1.4, 1.1, 0.9, 0.7], "7.8M"),
+    ("03-29", [1.2, 0.9, 0.0, 0.0, 0.0, 0.0, 0.0], "2.1M"),
 ]
 
 
@@ -63,24 +59,24 @@ def _head(left: str, right: str, cols: int) -> str:
 
 def tokenomics(cols: int = CHAT) -> str:
     assert TOK_DAY.index(max(TOK_DAY)) == 11
-    watch = f"{pill('watch')} 11-29"
+    watch = f"{pill('watch')} 03-28"
     lines = [
         _head("TOKENOMICS", watch, cols),
         "─" * cols,
-        "  11-01 → 11-30  30 days",
+        "  03-01 → 03-30  30 days",
     ]
     sp = spark(TOK_DAY, n=24)
     prefix = "  tok/day "
-    spark_line = f"{prefix}{sp}  1.8M/d"
+    spark_line = f"{prefix}{sp}  1.2M/d"
     lines.append(
-        annotate(spark_line, width(prefix) + peak_col(sp), "peak 11-12 4.2M", width=cols)
+        annotate(spark_line, width(prefix) + peak_col(sp), "peak 03-12 3.6M", width=cols)
     )
     lines.extend(
         [
             "",
-            "  30d  54.3M tok  $16.11 booked  821 sess",
-            "  7d   11.2M tok  $3.19  +17% vs prior",
-            "  yday  1.6M tok  $0.47  20 sess",
+            "  30d  41.8M tok  $12.40 booked  640 sess",
+            "  7d    8.6M tok  $2.55  +12% vs prior",
+            "  yday  1.2M tok  $0.36  16 sess",
             "",
             "  tokens by week · one scale",
         ]
@@ -93,27 +89,27 @@ def tokenomics(cols: int = CHAT) -> str:
 
     def section(title: str, items: list[tuple[str, float, str]]) -> None:
         lines.append(f"  {title}")
-        top = 53.9
+        top = 40.9
         for label, mag, txt in items:
             lines.append(row(label, txt, hbar(mag, top), label_w=22))
 
     section(
         "SURFACE",
-        [("slack", 33.1, "33.1M"), ("cron", 19.5, "19.5M"), ("oneshot", 0.578, "578K")],
+        [("chat", 26.4, "26.4M"), ("cron", 14.9, "14.9M"), ("oneshot", 0.500, "500K")],
     )
     section(
         "MODEL",
         [
-            ("v4-flash", 53.9, "53.9M"),
-            ("abliterated-model-1a", 0.194, "194K"),
-            ("opus-5-5", 0.164, "164K"),
+            ("flash-lite", 40.9, "40.9M"),
+            ("ridge-2", 0.520, "520K"),
+            ("copper-1", 0.380, "380K"),
         ],
     )
     section(
         "PROFILE",
-        [("straatbot", 39.1, "39.1M"), ("loopbot", 9.1, "9.1M"), ("sonebot", 4.3, "4.3M")],
+        [("atlas", 28.6, "28.6M"), ("hopper", 8.8, "8.8M"), ("willow", 4.4, "4.4M")],
     )
-    lines.extend(["", "  ! Hermes under-reports Claude spend..."])
+    lines.extend(["", "  ! sample board — cached tokens omitted"])
     return "\n".join(lines)
 
 
@@ -134,15 +130,15 @@ def macros_phone(cols: int = PHONE) -> str:
     """Recommended thin-bar + target meal log, fitted to the phone budget."""
     return "\n".join(
         [
-            "DINNER  +780 kcal",
-            "52p · 64c · 34f",
+            "DINNER  +640 kcal",
+            "38p · 72c · 22f",
             "",
             "TODAY" + " " * 14 + "┃ = target",
-            _thin("pro", 81, cols=cols),
-            _thin("kcal", 109, cols=cols),
-            _thin("carb", 117, cols=cols),
-            _thin("fat", 143, cols=cols),
-            "→ 38g protein to go",
+            _thin("pro", 69, cols=cols),
+            _thin("kcal", 110, cols=cols),
+            _thin("carb", 110, cols=cols),
+            _thin("fat", 147, cols=cols),
+            "→ 44g protein to go",
         ]
     )
 

@@ -34,11 +34,6 @@ FONT_SANS_MED = "/usr/share/fonts/truetype/macos/Inter-Medium.ttf"
 FONT_SANS_SEMI = "/usr/share/fonts/truetype/macos/Inter-SemiBold.ttf"
 FONT_SANS_BOLD = "/usr/share/fonts/truetype/macos/Inter-Bold.ttf"
 
-ORIGINAL_SRC = Path(
-    "/home/ubuntu/.cursor/projects/agent-repos-konstrukt/assets/"
-    "cc6bea28d0dea3cc86d9ae06bd4d7d316f05d1ec65f5f029b1077a5735fabb15.png"
-)
-
 # Slack-like dark (not a Slack clone — no hash-S mark).
 SLACK = {
     "page": (26, 26, 30),
@@ -463,29 +458,6 @@ def render_terminal(prompt: str, output: str, title: str, css_width: int = 720) 
     return im
 
 
-def copy_original(dest: Path, max_css_w: int = 540) -> None:
-    from PIL import Image
-    src = ORIGINAL_SRC
-    if not src.is_file():
-        alt = Path("/home/workdir/attachments/image.png")
-        src = alt if alt.is_file() else None
-    if src is None:
-        print("skip original screenshot (source missing)")
-        return
-    im = Image.open(src)
-    if im.mode == "RGBA":
-        bg = Image.new("RGB", im.size, SLACK["page"])
-        bg.paste(im, mask=im.split()[-1])
-        im = bg
-    else:
-        im = im.convert("RGB")
-    max_w = max_css_w * SCALE
-    if im.width > max_w:
-        h = int(im.height * max_w / im.width)
-        im = im.resize((max_w, h), Image.Resampling.LANCZOS)
-    save(im, dest)
-
-
 def main() -> int:
     _ensure_pillow()
     sys.path.insert(0, str(HERE))
@@ -510,12 +482,12 @@ def main() -> int:
     slack_tok = render_slack(
         [
             {
-                "name": "StraatBot",
-                "initial": "S",
-                "time": "8:40 AM",
+                "name": "UsageBot",
+                "initial": "U",
+                "time": "9:15 AM",
                 "body": (
-                    "Cronjob Response: Tokenomics micro-chart — weekly (Mon 8:40)\n"
-                    "(job_id: b94d752a026c)\n"
+                    "Cronjob Response: Tokenomics micro-chart — weekly (Mon 9:15)\n"
+                    "(job_id: sample-00a1)\n"
                     "\n"
                     "----------"
                 ),
@@ -523,7 +495,7 @@ def main() -> int:
                 "code_lh": 1.42,
                 "footer": (
                     'To stop or manage this job, send me a new message '
-                    '(e.g. "stop reminder Tokenomics micro-chart — weekly (Mon 8:40)").'
+                    '(e.g. "stop reminder Tokenomics micro-chart — weekly (Mon 9:15)").'
                 ),
             }
         ],
@@ -534,16 +506,16 @@ def main() -> int:
     slack_macros = render_slack(
         [
             {
-                "name": "Macros",
-                "initial": "M",
+                "name": "Plate",
+                "initial": "P",
                 "time": "8:14 AM",
                 "body": "Don't — full-block bars fuse into a slab on a phone (R12).",
                 "code": rejected,
                 "code_lh": 1.22,
             },
             {
-                "name": "Macros",
-                "initial": "M",
+                "name": "Plate",
+                "initial": "P",
                 "time": "8:15 AM",
                 "body": "Friday digest — one spark per metric, inside a code block.",
                 "code": liked,
@@ -556,7 +528,7 @@ def main() -> int:
 
     tg = render_telegram(
         user_text="today's log?",
-        bot_name="Macros",
+        bot_name="Plate",
         code=phone,
         css_width=390,
     )
@@ -570,7 +542,6 @@ def main() -> int:
     )
     save(term, HERE / "terminal-board.png")
 
-    copy_original(HERE / "tokenomics-original.png", max_css_w=360)
     return 0
 
 

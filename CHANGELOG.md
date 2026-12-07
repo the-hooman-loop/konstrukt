@@ -12,10 +12,10 @@ meaning of a rendered state. Repository activity on its own is not a release.
   other character-cell channels. `python3 src/text/cli.py` dispatches
   `board` / `lint` / `check` without changing renderer output. In-context
   mockups (Slack, Telegram, terminal) live under
-  `skills/text-microcharts/examples/surfaces/`, including a reconstructed
-  StraatBot Tokenomics weekly report and Macros meal-log / spark / don't
-  examples. Source text is in `examples/tokenomics.txt` and
-  `examples/macros/`.
+  `skills/text-microcharts/examples/surfaces/`, including a sample
+  Tokenomics weekly report and meal-log / spark / don't examples.
+  Source text is in `examples/tokenomics.txt` and `examples/macros/`.
+  Figures in the examples are sample data, not a live report.
 - `llms.txt` and generated `llms-full.txt` so agents can discover the contract,
   token sources, and how to build the outputs. `npm run build:llms` regenerates
   the full file; `npm run check:llms` (run in CI) fails if it drifts or if an
