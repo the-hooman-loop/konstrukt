@@ -4,8 +4,9 @@
   1. Linter self-test (11 of 11 rules).
   2. Reference board lints clean in both encodings at the chat budget.
   3. Board render matches the committed golden file.
-  4. If dist/text.py exists, it renders byte-identical to the source renderer.
-  5. Review-sheet and one-pager generators produce non-empty HTML.
+  4. src/text/cli.py board is byte-identical to the source renderer.
+  5. If dist/text.py exists, it renders byte-identical to the source renderer.
+  6. Review-sheet and one-pager generators produce non-empty HTML.
 
 Run via `npm run check:text`.
 """
@@ -67,6 +68,14 @@ def main() -> int:
             f"({len(rendered)} bytes vs {len(expected)} bytes)"
         )
     print(f"golden board matches {GOLDEN.relative_to(ROOT)}")
+
+    cli = ROOT / "src" / "text" / "cli.py"
+    proc = _run([sys.executable, str(cli), "board", "--encoding", "both"])
+    if proc.returncode != 0:
+        return _fail("src/text/cli.py board failed", proc)
+    if proc.stdout != expected:
+        return _fail("src/text/cli.py board does not match the source renderer")
+    print("cli board matches the source renderer")
 
     dist_py = ROOT / "dist" / "text.py"
     if dist_py.is_file():

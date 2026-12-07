@@ -1,0 +1,7 @@
+FRI MAR 14           today / target
+kcal     ██████████▒  2310 / 2100  110%
+protein  ███████░░░    96 / 140    69%
+carbs    ██████████▒  275 / 250   110%
+fat      ██████████▒▒▒▒▒  81 / 55  147%
+
+█ = 10%   ▒ = over target   ░ = left to go
